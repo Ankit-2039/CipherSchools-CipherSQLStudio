@@ -1,0 +1,61 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.home {
+  min-height: 100vh;
+  background-color: $bg-dark;
+
+  &__container {
+    padding: $space-lg $space-md;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    @include respond-to(tablet) {
+      padding: $space-xl $space-lg;
+    }
+  }
+
+  &__header {
+    margin-bottom: $space-xl;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: $font-xl;
+    color: $text-primary;
+    margin-bottom: $space-sm;
+
+    @include respond-to(tablet) {
+      font-size: 2rem;
+    }
+  }
+
+  &__subtitle {
+    color: $text-muted;
+    font-size: $font-md;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__status {
+    text-align: center;
+    color: $text-muted;
+    padding: $space-xl;
+
+    &--error {
+      color: $error;
+    }
+  }
+}

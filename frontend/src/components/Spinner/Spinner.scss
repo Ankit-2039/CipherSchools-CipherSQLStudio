@@ -1,0 +1,27 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.spinner {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-xl;
+
+  &__circle {
+    width: 36px;
+    height: 36px;
+    border: 3px solid $border-color;
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &__text {
+    color: $text-muted;
+    font-size: $font-sm;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

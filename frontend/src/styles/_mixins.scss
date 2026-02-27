@@ -1,0 +1,35 @@
+@import 'breakpoints';
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex between
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Card style
+@mixin card {
+  background-color: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: $space-md;
+}
+
+// Touch-friendly button (min 44px for mobile)
+@mixin touch-button {
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border: none;
+  border-radius: $radius-sm;
+  padding: $space-sm $space-md;
+  font-size: $font-md;
+  transition: background-color 0.2s ease;
+}

@@ -1,0 +1,62 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.sql-editor {
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  &__toolbar {
+    @include flex-between;
+    background-color: $bg-card;
+    padding: $space-sm $space-md;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__label {
+    color: $text-muted;
+    font-size: $font-sm;
+    font-weight: 600;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-sm;
+  }
+
+  &__btn {
+    @include touch-button;
+    font-size: $font-sm;
+    font-weight: 600;
+
+    &--run {
+      background-color: $primary;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background-color: $primary-dark;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+
+    &--hint {
+      background-color: transparent;
+      color: $text-primary;
+      border: 1px solid $border-color;
+
+      &:hover:not(:disabled) {
+        border-color: $primary;
+        color: $primary;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

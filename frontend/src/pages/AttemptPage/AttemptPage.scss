@@ -1,0 +1,120 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.attempt-page {
+  min-height: 100vh;
+  background-color: $bg-dark;
+
+  &__loading {
+    color: $text-muted;
+    text-align: center;
+    padding: $space-xl;
+  }
+
+  &__container {
+    padding: $space-md;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    @include respond-to(desktop) {
+      padding: $space-lg;
+    }
+  }
+
+  // Top row - stacked on mobile, side by side on desktop
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+
+    @include respond-to(desktop) {
+      flex-direction: row;
+    }
+  }
+
+  &__question {
+    @include card;
+    flex: 1;
+  }
+
+  &__sample {
+    @include card;
+    flex: 1;
+    min-height: 300px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  &__panel-header {
+    @include flex-between;
+    margin-bottom: $space-md;
+  }
+
+  &__back {
+    @include touch-button;
+    background-color: transparent;
+    color: $text-muted;
+    border: 1px solid $border-color;
+    font-size: $font-sm;
+
+    &:hover {
+      color: $text-primary;
+      border-color: $text-primary;
+    }
+  }
+
+  &__difficulty {
+    padding: 4px 10px;
+    border-radius: $radius-sm;
+    font-size: $font-sm;
+    font-weight: 600;
+
+    &--easy {
+      background-color: rgba(34, 197, 94, 0.2);
+      color: $success;
+    }
+
+    &--medium {
+      background-color: rgba(249, 115, 22, 0.2);
+      color: $primary;
+    }
+
+    &--hard {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: $error;
+    }
+  }
+
+  &__title {
+    font-size: $font-lg;
+    color: $text-primary;
+    font-weight: 700;
+    margin-bottom: $space-sm;
+  }
+
+  &__question-text {
+    color: $text-muted;
+    font-size: $font-md;
+    line-height: 1.6;
+  }
+
+  // Bottom row - stacked on mobile, side by side on desktop
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    min-height: 250px;
+
+    @include respond-to(desktop) {
+      flex-direction: row;
+    }
+
+    // Make both panels equal width
+    > * {
+      flex: 1;
+    }
+  }
+}

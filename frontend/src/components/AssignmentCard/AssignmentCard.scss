@@ -1,0 +1,73 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.assignment-card {
+  @include card;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: $primary;
+    transform: translateY(-2px);
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $space-sm;
+  }
+
+  &__title {
+    font-size: $font-lg;
+    color: $text-primary;
+    font-weight: 600;
+  }
+
+  &__badge {
+    padding: 4px 10px;
+    border-radius: $radius-sm;
+    font-size: $font-sm;
+    font-weight: 600;
+
+    &--easy {
+      background-color: rgba(34, 197, 94, 0.2);
+      color: $success;
+    }
+
+    &--medium {
+      background-color: rgba(249, 115, 22, 0.2);
+      color: $primary;
+    }
+
+    &--hard {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: $error;
+    }
+  }
+
+  &__description {
+    color: $text-muted;
+    font-size: $font-md;
+    margin-bottom: $space-md;
+    line-height: 1.5;
+  }
+
+  &__footer {
+    @include flex-between;
+  }
+
+  &__tables {
+    color: $text-muted;
+    font-size: $font-sm;
+  }
+
+  &__btn {
+    @include touch-button;
+    background-color: $primary;
+    color: white;
+    font-size: $font-sm;
+
+    &:hover {
+      background-color: $primary-dark;
+    }
+  }
+}

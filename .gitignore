@@ -1,0 +1,31 @@
+# ===========================
+# Root .gitignore
+# ===========================
+
+# Ignore node_modules anywhere in project
+node_modules/
+
+# Ignore all .env files project-wide
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs/
+*.log

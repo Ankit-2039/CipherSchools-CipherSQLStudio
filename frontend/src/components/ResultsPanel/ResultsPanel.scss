@@ -1,0 +1,82 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.results-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  &__title {
+    @include flex-between;
+    font-size: $font-md;
+    color: $text-primary;
+    font-weight: 600;
+    padding: $space-sm $space-md;
+    background-color: $bg-card;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__count {
+    font-size: $font-sm;
+    color: $success;
+    font-weight: normal;
+  }
+
+  &__content {
+    flex: 1;
+    overflow: auto;
+  }
+
+  &__status {
+    color: $text-muted;
+    padding: $space-md;
+    text-align: center;
+  }
+
+  &__error {
+    color: $error;
+    padding: $space-md;
+    font-size: $font-sm;
+    background-color: rgba(239, 68, 68, 0.1);
+    margin: $space-sm;
+    border-radius: $radius-sm;
+
+    span {
+      font-weight: 600;
+    }
+  }
+
+  &__table-wrapper {
+    overflow: auto;
+    padding: $space-sm;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-sm;
+
+    th {
+      background-color: $bg-dark;
+      color: $primary;
+      padding: $space-sm;
+      text-align: left;
+      border: 1px solid $border-color;
+      white-space: nowrap;
+    }
+
+    td {
+      color: $text-primary;
+      padding: $space-sm;
+      border: 1px solid $border-color;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background-color: rgba(249, 115, 22, 0.05);
+    }
+  }
+}
